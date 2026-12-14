@@ -30,7 +30,7 @@ const unescapeHex = (s: string) =>
 
 /** Extracts and parses ytInitialData from the result page (both known notations). */
 function extractInitialData(html: string): any | null {
-  const attempts: Array<() => string> = [
+  const attempts: (() => string)[] = [
     // var ytInitialData = {...};</script>
     () => html.split('var ytInitialData = ')[1].split(';</script>')[0],
     // ytInitialData = '\x7b...';</script> (escaped string literal)
